@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Barber — Est. Chair No. 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Franklin:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17130f;
+    --ivory:#f1e9d8;
+    --oxblood:#7c2321;
+    --steel:#25415a;
+    --brass:#bd9752;
+    --ivory-dim:#d8cdb4;
+    --line: rgba(241,233,216,0.14);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--ivory);
+    font-family:'Libre Franklin',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--oxblood);color:var(--ivory);}
+
+  h1,h2,h3,.display{
+    font-family:'Bebas Neue',sans-serif;
+    font-weight:400;
+    letter-spacing:0.02em;
+    line-height:0.9;
+    text-transform:uppercase;
+  }
+  .mono{
+    font-family:'Space Mono',monospace;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  :focus-visible{
+    outline:2px solid var(--brass);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- signature: the pole stripe ---------- */
+  .pole-stripe{
+    position:relative;
+    height:14px;
+    width:100%;
+    overflow:hidden;
+    background:repeating-linear-gradient(
+      -45deg,
+      var(--oxblood) 0 22px,
+      var(--ivory) 22px 44px,
+      var(--steel) 44px 66px,
+      var(--ivory) 66px 88px
+    );
+    background-size:124px 100%;
+    animation:pole-scroll 6s linear infinite;
+  }
+  @keyframes pole-scroll{
+    from{background-position:0 0;}
+    to{background-position:-124px 0;}
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--ink);
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px clamp(20px,5vw,64px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{
+    font-size:26px;
+    letter-spacing:0.06em;
+  }
+  .brand span{color:var(--brass);}
+  .navlinks{
+    display:flex;
+    gap:clamp(16px,3vw,40px);
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .navlinks a{
+    position:relative;
+    padding-bottom:4px;
+    opacity:0.85;
+    transition:opacity .2s;
+  }
+  .navlinks a:hover{opacity:1;}
+  .navlinks a::after{
+    content:"";
+    position:absolute;
+    left:0;bottom:0;
+    width:0;height:1px;
+    background:var(--brass);
+    transition:width .25s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .navlinks .book{
+    border:1px solid var(--brass);
+    padding:8px 16px;
+    color:var(--brass);
+  }
+  .navlinks .book::after{display:none;}
+  .navlinks .book:hover{background:var(--brass);color:var(--ink);}
+  .menu-toggle{display:none;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr;
+    padding:clamp(60px,12vh,120px) clamp(20px,5vw,64px) clamp(50px,8vh,90px);
+    max-width:1400px;
+    margin:0 auto;
+  }
+  .hero-eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .hero-eyebrow::before{
+    content:"";
+    width:34px;height:1px;
+    background:var(--brass);
+  }
+  .hero h1{
+    font-size:clamp(58px,11vw,150px);
+    max-width:16ch;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--oxblood);
+    -webkit-text-stroke:0;
+  }
+  .hero-sub{
+    margin-top:28px;
+    max-width:44ch;
+    font-size:clamp(16px,1.6vw,19px);
+    color:var(--ivory-dim);
+    line-height:1.6;
+  }
+  .hero-row{
+    margin-top:44px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:28px;
+  }
+  .cta-primary{
+    background:var(--oxblood);
+    color:var(--ivory);
+    padding:16px 34px;
+    font-family:'Space Mono',monospace;
+    font-size:13px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    border:1px solid var(--oxblood);
+    transition:background .2s, color .2s;
+  }
+  .cta-primary:hover{background:transparent;color:var(--ivory);border-color:var(--ivory-dim);}
+  .hero-meta{
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    color:var(--ivory-dim);
+    letter-spacing:0.05em;
+  }
+  .hero-meta strong{color:var(--brass);font-weight:400;}
+
+  /* chair number tag */
+  .chair-tag{
+    position:absolute;
+    right:clamp(20px,5vw,64px);
+    top:clamp(60px,12vh,120px);
+    text-align:right;
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    color:var(--ivory-dim);
+    letter-spacing:0.1em;
+    display:none;
+  }
+  @media(min-width:900px){.chair-tag{display:block;}}
+
+  /* ---------- section shell ---------- */
+  section{
+    padding:clamp(70px,10vh,120px) clamp(20px,5vw,64px);
+    max-width:1400px;
+    margin:0 auto;
+  }
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    margin-bottom:56px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:24px;
+    flex-wrap:wrap;
+  }
+  .section-head .kicker{
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:10px;
+    display:block;
+  }
+  .section-head h2{
+    font-size:clamp(38px,5vw,64px);
+  }
+  .section-head p{
+    max-width:34ch;
+    color:var(--ivory-dim);
+    font-size:15px;
+    line-height:1.6;
+    padding-bottom:6px;
+  }
+
+  /* ---------- services: chalkboard ledger ---------- */
+  .ledger{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:0;
+    border-top:1px solid var(--line);
+  }
+  .ledger-row{
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:baseline;
+    gap:18px;
+    padding:22px 4px;
+    border-bottom:1px solid var(--line);
+    transition:padding-left .25s ease, background .25s ease;
+  }
+  .ledger-row:hover{
+    padding-left:16px;
+    background:rgba(124,35,33,0.08);
+  }
+  .ledger-num{
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    color:var(--brass);
+    width:26px;
+  }
+  .ledger-name{
+    font-size:clamp(20px,2.6vw,28px);
+    letter-spacing:0.01em;
+  }
+  .ledger-name small{
+    display:block;
+    font-family:'Libre Franklin',sans-serif;
+    font-size:13px;
+    font-weight:300;
+    color:var(--ivory-dim);
+    text-transform:none;
+    letter-spacing:0;
+    margin-top:4px;
+  }
+  .ledger-price{
+    font-family:'Space Mono',monospace;
+    font-size:18px;
+    color:var(--ivory);
+    white-space:nowrap;
+  }
+
+  /* ---------- about / barbers ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:36px;
+  }
+  @media(min-width:800px){
+    .about-grid{grid-template-columns:repeat(3,1fr);}
+  }
+  .barber-card{
+    border:1px solid var(--line);
+    padding:30px 26px 26px;
+    position:relative;
+  }
+  .barber-card .initial{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:64px;
+    color:var(--steel);
+    line-height:1;
+    margin-bottom:18px;
+  }
+  .barber-card h3{
+    font-size:26px;
+    margin-bottom:6px;
+  }
+  .barber-card .role{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:16px;
+    display:block;
+  }
+  .barber-card p{
+    font-size:14.5px;
+    line-height:1.65;
+    color:var(--ivory-dim);
+  }
+
+  /* ---------- hours / location ---------- */
+  .info-split{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:50px;
+  }
+  @media(min-width:800px){
+    .info-split{grid-template-columns:1fr 1fr;}
+  }
+  .hours-list{
+    font-family:'Space Mono',monospace;
+    font-size:15px;
+  }
+  .hours-list div{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .hours-list div span:first-child{color:var(--ivory-dim);text-transform:uppercase;font-size:12px;letter-spacing:0.08em;}
+  .hours-list div.closed span:last-child{color:var(--oxblood);}
+  address{
+    font-style:normal;
+    font-size:16px;
+    line-height:1.8;
+    color:var(--ivory-dim);
+  }
+  address strong{color:var(--ivory);font-weight:500;display:block;margin-bottom:6px;}
+  .info-note{
+    margin-top:28px;
+    padding:18px 20px;
+    border-left:2px solid var(--brass);
+    font-size:14px;
+    color:var(--ivory-dim);
+    line-height:1.6;
+  }
+
+  /* ---------- footer / book ---------- */
+  footer{
+    padding:70px clamp(20px,5vw,64px) 50px;
+    max-width:1400px;
+    margin:0 auto;
+    display:grid;
+    gap:40px;
+  }
+  .foot-cta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:30px;
+    padding-bottom:40px;
+    border-bottom:1px solid var(--line);
+  }
+  .foot-cta h2{
+    font-size:clamp(36px,6vw,72px);
+    max-width:12ch;
+  }
+  .foot-bottom{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    color:var(--ivory-dim);
+    letter-spacing:0.05em;
+  }
+</style>
+</head>
+<body>
+
+<div class="pole-stripe" aria-hidden="true"></div>
+
+<header>
+  <nav>
+    <div class="brand">THE <span>BARBER</span></div>
+    <div class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#chairs">Barbers</a>
+      <a href="#visit">Visit</a>
+      <a href="#book" class="book">Book a Chair</a>
+    </div>
+  </nav>
+</header>
+
+<div style="position:relative;">
+  <div class="chair-tag mono">CHAIR NO. 1<br>OPEN SINCE 1958</div>
+  <section class="hero">
+    <div class="hero-eyebrow">Neighborhood barbershop &mdash; walk-ins welcome</div>
+    <h1>A CLEAN LINE<br>IS A KEPT<br><em>PROMISE.</em></h1>
+    <p class="hero-sub">The Barber is three chairs, four barbers, and no shortcuts. Hot towels, straight razors, and a radio that's always tuned to something worth arguing about.</p>
+    <div class="hero-row">
+      <a href="#book" class="cta-primary">Book a Chair</a>
+      <div class="hero-meta">Tue&ndash;Sat &middot; <strong>9AM&ndash;7PM</strong> &middot; No appointment needed</div>
+    </div>
+  </section>
+</div>
+
+<div class="pole-stripe" aria-hidden="true"></div>
+
+<section id="services">
+  <div class="section-head">
+    <div>
+      <span class="kicker">On the Board</span>
+      <h2>Services &amp; Prices</h2>
+    </div>
+    <p>Every cut ends the same way: a mirror check and a straight answer about whether we nailed it.</p>
+  </div>
+  <div class="ledger">
+    <div class="ledger-row">
+      <span class="ledger-num mono">01</span>
+      <span class="ledger-name">Classic Cut<small>Scissor or clipper, styled to finish</small></span>
+      <span class="ledger-price">$32</span>
+    </div>
+    <div class="ledger-row">
+      <span class="ledger-num mono">02</span>
+      <span class="ledger-name">Skin Fade<small>Blended taper, zero to your length of choice</small></span>
+      <span class="ledger-price">$38</span>
+    </div>
+    <div class="ledger-row">
+      <span class="ledger-num mono">03</span>
+      <span class="ledger-name">Hot Towel Shave<small>Straight razor, steamed towel, aftercare balm</small></span>
+      <span class="ledger-price">$35</span>
+    </div>
+    <div class="ledger-row">
+      <span class="ledger-num mono">04</span>
+      <span class="ledger-name">Beard Trim &amp; Line-Up<small>Shape, edge, and even it out</small></span>
+      <span class="ledger-price">$20</span>
+    </div>
+    <div class="ledger-row">
+      <span class="ledger-num mono">05</span>
+      <span class="ledger-name">Cut + Shave Combo<small>The full sit-down, no rushing</small></span>
+      <span class="ledger-price">$58</span>
+    </div>
+    <div class="ledger-row">
+      <span class="ledger-num mono">06</span>
+      <span class="ledger-name">Kids Cut<small>12 and under</small></span>
+      <span class="ledger-price">$22</span>
+    </div>
+  </div>
+</section>
+
+<section id="chairs">
+  <div class="section-head">
+    <div>
+      <span class="kicker">Behind the Chairs</span>
+      <h2>Who's Cutting</h2>
+    </div>
+    <p>Four barbers, four specialties, one standard.</p>
+  </div>
+  <div class="about-grid">
+    <div class="barber-card">
+      <div class="initial">R</div>
+      <h3>Ray Novak</h3>
+      <span class="role">Owner &middot; Chair 1</span>
+      <p>Thirty years behind the chair. Ray taught half the barbers in this city and still does the first cut of the day himself.</p>
+    </div>
+    <div class="barber-card">
+      <div class="initial">D</div>
+      <h3>Dee Alvarez</h3>
+      <span class="role">Fades &amp; Design &middot; Chair 2</span>
+      <p>Sharp fades and precise part lines. If you want a design shaved in, Dee's the one holding the trimmer.</p>
+    </div>
+    <div class="barber-card">
+      <div class="initial">M</div>
+      <h3>Marcus Ide</h3>
+      <span class="role">Straight Razor &middot; Chair 3</span>
+      <p>Old-school hot towel shaves, done slow and done right. Bring twenty extra minutes and a little patience.</p>
+    </div>
+  </div>
+</section>
+
+<div class="pole-stripe" aria-hidden="true"></div>
+
+<section id="visit">
+  <div class="section-head">
+    <div>
+      <span class="kicker">Find the Chair</span>
+      <h2>Hours &amp; Location</h2>
+    </div>
+  </div>
+  <div class="info-split">
+    <div class="hours-list">
+      <div><span>Monday</span><span>Closed</span></div>
+      <div class="closed"><span>Tuesday</span><span>9:00 &ndash; 19:00</span></div>
+      <div><span>Wednesday</span><span>9:00 &ndash; 19:00</span></div>
+      <div><span>Thursday</span><span>9:00 &ndash; 19:00</span></div>
+      <div><span>Friday</span><span>9:00 &ndash; 20:00</span></div>
+      <div><span>Saturday</span><span>8:00 &ndash; 17:00</span></div>
+      <div><span>Sunday</span><span>Closed</span></div>
+    </div>
+    <div>
+      <address>
+        <strong>The Barber</strong>
+        14 Rue des Frères Bouadou<br>
+        Algiers, Algeria<br><br>
+        <strong>Contact</strong>
+        +213 21 00 00 00<br>
+        hello@thebarber.dz
+      </address>
+      <div class="info-note">Walk-ins are always welcome, but if all three chairs are running, expect a short wait &mdash; the coffee's on us while you sit.</div>
+    </div>
+  </div>
+</section>
+
+<div class="pole-stripe" aria-hidden="true"></div>
+
+<footer id="book">
+  <div class="foot-cta">
+    <h2>Ready when<br>you are.</h2>
+    <a href="tel:+21321000000" class="cta-primary">Call to Book &mdash; +213 21 00 00 00</a>
+  </div>
+  <div class="foot-bottom">
+    <span>&copy; 2026 The Barber. Three chairs, no shortcuts.</span>
+    <span>14 Rue des Frères Bouadou, Algiers</span>
+  </div>
+</footer>
+
+</body>
+</html>
